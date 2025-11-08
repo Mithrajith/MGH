@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenThumb - Premium Plant Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🌿 GreenThumb</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="nav-link active">Home</a></li>
+                <li><a href="{{ url_for('species') }}" class="nav-link">Plant Guide</a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
+                <li><a href="{{ url_for('buying') }}" class="nav-link cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Bring Nature Home</h1>
+            <p class="hero-subtitle">Discover our collection of premium plants and transform your space into a green paradise</p>
+            <button class="cta-button" onclick="scrollToPlants()">Shop Plants</button>
+        </div>
+        <div class="hero-image">
+            <div class="plant-showcase">
+                <div class="floating-plant">🪴</div>
+                <div class="floating-plant">🌱</div>
+                <div class="floating-plant">🌿</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <h2>Our Plant Collection</h2>
+            <div class="filter-controls">
+                <input type="text" id="search-input" placeholder="Search by plant name..." class="search-input">
+                <select id="category-filter" class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="indoor">Indoor Plants</option>
+                    <option value="outdoor">Outdoor Plants</option>
+                    <option value="succulent">Succulents</option>
+                    <option value="flowering">Flowering Plants</option>
+                    <option value="tree">Trees</option>
+                </select>
+                <select id="price-filter" class="filter-select">
+                    <option value="all">All Prices</option>
+                    <option value="0-20">$0 - $20</option>
+                    <option value="20-50">$20 - $50</option>
+                    <option value="50-100">$50 - $100</option>
+                    <option value="100+">$100+</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plants Grid -->
+    <section class="plants-grid" id="plants-section">
+        <div class="container">
+            <div id="plants-container" class="plants-container">
+                <!-- Plants will be dynamically loaded here -->
+            </div>
+            <div id="no-results" class="no-results" style="display: none;">
+                <h3>No plants found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌿 GreenThumb</h3>
+                    <p>Your trusted partner in creating beautiful, green spaces.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="{{ url_for('species') }}">Plant Guide</a></li>
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li><a href="{{ url_for('buying') }}">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 info@greenthumb.com</p>
+                    <p>📞 (555) 123-4567</p>
+                    <p>📍 123 Garden Street, Plant City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GreenThumb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

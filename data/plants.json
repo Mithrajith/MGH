@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "name": "Monstera Deliciosa",
+    "scientificName": "Monstera deliciosa",
+    "price": 45.99,
+    "category": "indoor",
+    "description": "The Monstera Deliciosa is a stunning tropical plant known for its unique split leaves. Perfect for brightening up any indoor space.",
+    "emoji": "\ud83c\udf3f",
+    "size": "Medium (12-18 inches)",
+    "care": {
+      "watering": "Water when top inch of soil is dry",
+      "light": "Bright, indirect light",
+      "temperature": "65-85\u00b0F (18-29\u00b0C)",
+      "humidity": "50-60%",
+      "fertilizing": "Monthly during growing season (spring/summer)",
+      "pruning": "Remove dead or damaged leaves regularly"
+    },
+    "tips": [
+      "Rotate the plant weekly for even growth",
+      "Wipe leaves regularly to remove dust",
+      "Provide a moss pole for support",
+      "Keep away from cold drafts"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Snake Plant",
+    "scientificName": "Sansevieria trifasciata",
+    "price": 29.99,
+    "category": "indoor",
+    "description": "Low-maintenance and perfect for beginners, the Snake Plant is known for its air-purifying qualities and striking upright leaves.",
+    "emoji": "\ud83d\udc0d",
+    "size": "Medium (18-24 inches)",
+    "care": {
+      "watering": "Water every 2-3 weeks, allow soil to dry completely",
+      "light": "Low to bright, indirect light",
+      "temperature": "60-80\u00b0F (15-27\u00b0C)",
+      "humidity": "30-50%",
+      "fertilizing": "2-3 times per year",
+      "pruning": "Remove damaged leaves at soil level"
+    },
+    "tips": [
+      "Very drought tolerant",
+      "Perfect for low-light areas",
+      "Releases oxygen at night",
+      "Avoid overwatering"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Fiddle Leaf Fig",
+    "scientificName": "Ficus lyrata",
+    "price": 65.99,
+    "category": "indoor",
+    "description": "A dramatic statement plant with large, glossy leaves. The Fiddle Leaf Fig adds elegance to any room.",
+    "emoji": "\ud83c\udfbb",
+    "size": "Large (3-6 feet)",
+    "care": {
+      "watering": "Water weekly when top inch is dry",
+      "light": "Bright, indirect light",
+      "temperature": "65-75\u00b0F (18-24\u00b0C)",
+      "humidity": "40-65%",
+      "fertilizing": "Monthly during growing season",
+      "pruning": "Prune to maintain shape and size"
+    },
+    "tips": [
+      "Consistent watering schedule is key",
+      "Clean leaves weekly for best appearance",
+      "Rotate regularly for even growth",
+      "Sensitive to environmental changes"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Peace Lily",
+    "scientificName": "Spathiphyllum wallisii",
+    "price": 32.99,
+    "category": "flowering",
+    "description": "Elegant flowering plant with beautiful white blooms and glossy green leaves. Known for its air-purifying properties.",
+    "emoji": "\ud83d\udd4a\ufe0f",
+    "size": "Medium (1-3 feet)",
+    "care": {
+      "watering": "Keep soil consistently moist but not soggy",
+      "light": "Low to medium, indirect light",
+      "temperature": "65-80\u00b0F (18-27\u00b0C)",
+      "humidity": "50-60%",
+      "fertilizing": "Monthly during spring and summer",
+      "pruning": "Remove spent flowers and yellow leaves"
+    },
+    "tips": [
+      "Drooping leaves indicate need for water",
+      "Mist regularly for humidity",
+      "Excellent for bathrooms",
+      "Filter out harmful air toxins"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Succulent Variety Pack",
+    "scientificName": "Mixed species",
+    "price": 24.99,
+    "category": "succulent",
+    "description": "A collection of beautiful succulents perfect for beginners. Includes 3-4 different varieties in decorative pots.",
+    "emoji": "\ud83c\udf35",
+    "size": "Small (2-4 inches each)",
+    "care": {
+      "watering": "Water deeply but infrequently, every 2-3 weeks",
+      "light": "Bright, direct sunlight",
+      "temperature": "60-80\u00b0F (15-27\u00b0C)",
+      "humidity": "20-40%",
+      "fertilizing": "2-3 times during growing season",
+      "pruning": "Remove dead or damaged parts"
+    },
+    "tips": [
+      "Well-draining soil is essential",
+      "Perfect for sunny windowsills",
+      "Very low maintenance",
+      "Allow soil to dry completely between waterings"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Rubber Tree",
+    "scientificName": "Ficus elastica",
+    "price": 39.99,
+    "category": "indoor",
+    "description": "Classic houseplant with glossy, dark green leaves. Easy to care for and grows into an impressive tree-like specimen.",
+    "emoji": "\ud83c\udf33",
+    "size": "Medium to Large (2-8 feet)",
+    "care": {
+      "watering": "Water when top inch of soil is dry",
+      "light": "Bright, indirect light",
+      "temperature": "65-80\u00b0F (18-27\u00b0C)",
+      "humidity": "40-60%",
+      "fertilizing": "Monthly during growing season",
+      "pruning": "Prune to control size and shape"
+    },
+    "tips": [
+      "Clean leaves regularly for shine",
+      "Can grow quite large",
+      "Tolerates some neglect",
+      "Propagates easily from cuttings"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Lavender",
+    "scientificName": "Lavandula angustifolia",
+    "price": 18.99,
+    "category": "outdoor",
+    "description": "Fragrant herb perfect for gardens and outdoor containers. Beautiful purple flowers and soothing aroma.",
+    "emoji": "\ud83d\udc9c",
+    "size": "Medium (12-18 inches)",
+    "care": {
+      "watering": "Water moderately, allow soil to dry between waterings",
+      "light": "Full sun (6+ hours daily)",
+      "temperature": "60-70\u00b0F (15-21\u00b0C)",
+      "humidity": "20-40%",
+      "fertilizing": "Light feeding in spring",
+      "pruning": "Prune after flowering to maintain shape"
+    },
+    "tips": [
+      "Drought tolerant once established",
+      "Perfect for Mediterranean gardens",
+      "Attracts bees and butterflies",
+      "Harvest flowers for dried arrangements"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Japanese Maple",
+    "scientificName": "Acer palmatum",
+    "price": 89.99,
+    "category": "tree",
+    "description": "Beautiful ornamental tree with stunning fall colors. Perfect for creating focal points in gardens.",
+    "emoji": "\ud83c\udf41",
+    "size": "Large (4-25 feet at maturity)",
+    "care": {
+      "watering": "Regular watering, especially during dry periods",
+      "light": "Partial shade to filtered sun",
+      "temperature": "50-75\u00b0F (10-24\u00b0C)",
+      "humidity": "40-70%",
+      "fertilizing": "Early spring with balanced fertilizer",
+      "pruning": "Prune in late fall or winter"
+    },
+    "tips": [
+      "Protect from harsh afternoon sun",
+      "Mulch around base to retain moisture",
+      "Stunning autumn foliage",
+      "Many varieties available"
+    ]
+  }
+]

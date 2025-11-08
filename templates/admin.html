@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - GreenThumb</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🌿 GreenThumb Admin</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="nav-link">← Back to Store</a></li>
+                <li><span class="nav-link admin-indicator">Admin Panel</span></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="page-title">Plant Store Admin Panel</h1>
+                <p class="page-subtitle">Manage your plant inventory and pricing</p>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-button active" onclick="showTab('add-plant')">Add New Plant</button>
+                <button class="tab-button" onclick="showTab('manage-plants')">Manage Plants</button>
+                <button class="tab-button" onclick="showTab('orders')">View Orders</button>
+            </div>
+
+            <!-- Add Plant Tab -->
+            <div id="add-plant" class="tab-content active">
+                <div class="admin-card glass-card">
+                    <h2>Add New Plant</h2>
+                    <form id="add-plant-form" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="plant-name">Plant Name *</label>
+                                <input type="text" id="plant-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="plant-scientific">Scientific Name</label>
+                                <input type="text" id="plant-scientific">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="plant-price">Price ($) *</label>
+                                <input type="number" id="plant-price" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="plant-category">Category *</label>
+                                <select id="plant-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="indoor">Indoor Plants</option>
+                                    <option value="outdoor">Outdoor Plants</option>
+                                    <option value="succulent">Succulents</option>
+                                    <option value="flowering">Flowering Plants</option>
+                                    <option value="tree">Trees</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="plant-emoji">Plant Emoji</label>
+                            <input type="text" id="plant-emoji" placeholder="🌱" maxlength="2">
+                            <small>Choose an emoji to represent this plant</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="plant-description">Description</label>
+                            <textarea id="plant-description" rows="3" placeholder="Brief description of the plant..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="plant-size">Size</label>
+                            <input type="text" id="plant-size" placeholder="Small, Medium, Large or specific dimensions">
+                        </div>
+
+                        <div class="care-info-form">
+                            <h3>Care Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="watering">Watering Requirements</label>
+                                    <input type="text" id="watering" placeholder="e.g., Water when top inch is dry">
+                                </div>
+                                <div class="form-group">
+                                    <label for="light">Light Requirements</label>
+                                    <input type="text" id="light" placeholder="e.g., Bright, indirect light">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="temperature">Temperature Range</label>
+                                    <input type="text" id="temperature" placeholder="e.g., 65-75°F (18-24°C)">
+                                </div>
+                                <div class="form-group">
+                                    <label for="humidity">Humidity Level</label>
+                                    <input type="text" id="humidity" placeholder="e.g., 40-60%">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="fertilizing">Fertilizing Instructions</label>
+                                <input type="text" id="fertilizing" placeholder="e.g., Monthly during growing season">
+                            </div>
+                            <div class="form-group">
+                                <label for="pruning">Pruning Tips</label>
+                                <input type="text" id="pruning" placeholder="e.g., Remove dead leaves regularly">
+                            </div>
+                            <div class="form-group">
+                                <label for="care-tips">Care Tips (comma-separated)</label>
+                                <textarea id="care-tips" rows="2" placeholder="Rotate weekly for even growth, Check soil moisture regularly, Keep away from cold drafts"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="admin-button">Add Plant to Store</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Manage Plants Tab -->
+            <div id="manage-plants" class="tab-content">
+                <div class="admin-card glass-card">
+                    <h2>Manage Existing Plants</h2>
+                    <div class="plants-management">
+                        <div class="search-controls">
+                            <input type="text" id="admin-search" placeholder="Search plants..." class="search-input">
+                            <button class="admin-button secondary" onclick="refreshPlantsList()">Refresh List</button>
+                        </div>
+                        <div id="admin-plants-list" class="admin-plants-list">
+                            <!-- Plants list will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders" class="tab-content">
+                <div class="admin-card glass-card">
+                    <h2>Recent Orders</h2>
+                    <div id="orders-list" class="orders-list">
+                        <div class="order-item">
+                            <div class="order-info">
+                                <h4>Order #12345</h4>
+                                <p>Customer: John Doe</p>
+                                <p>Date: November 8, 2025</p>
+                                <p>Total: $89.97</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge processing">Processing</span>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-info">
+                                <h4>Order #12344</h4>
+                                <p>Customer: Jane Smith</p>
+                                <p>Date: November 7, 2025</p>
+                                <p>Total: $45.98</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge shipped">Shipped</span>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-info">
+                                <h4>Order #12343</h4>
+                                <p>Customer: Mike Johnson</p>
+                                <p>Date: November 6, 2025</p>
+                                <p>Total: $127.50</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge delivered">Delivered</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Success!</h2>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="cta-button" onclick="closeAdminModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Plant Modal -->
+    <div id="edit-plant-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Edit Plant</h2>
+                <button class="close-button" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-plant-form" class="admin-form">
+                    <input type="hidden" id="edit-plant-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-plant-name">Plant Name *</label>
+                            <input type="text" id="edit-plant-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-plant-price">Price ($) *</label>
+                            <input type="number" id="edit-plant-price" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-plant-description">Description</label>
+                        <textarea id="edit-plant-description" rows="3"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="admin-button secondary" onclick="closeEditModal()">Cancel</button>
+                        <button type="submit" class="admin-button">Update Plant</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌿 GreenThumb Admin</h3>
+                    <p>Plant store management system.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GreenThumb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

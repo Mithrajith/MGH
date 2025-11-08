@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Guide - GreenThumb</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🌿 GreenThumb</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="nav-link">Home</a></li>
+                <li><a href="{{ url_for('species') }}" class="nav-link active">Plant Guide</a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
+                <li><a href="{{ url_for('buying') }}" class="nav-link cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="species-main">
+        <div class="container">
+            <h1 class="page-title">Plant Care Guide</h1>
+            <p class="page-subtitle">Learn everything you need to know about caring for your green companions</p>
+            
+            <!-- Plant Details (when viewing specific plant) -->
+            <div id="plant-details" class="plant-details" style="display: none;">
+                <button class="back-button" onclick="showPlantGuide()">← Back to Plant Guide</button>
+                <div class="plant-detail-content">
+                    <div class="plant-image-large">
+                        <div id="plant-emoji" class="plant-emoji-large"></div>
+                    </div>
+                    <div class="plant-info">
+                        <h1 id="plant-name-detail"></h1>
+                        <p id="plant-scientific-name" class="scientific-name"></p>
+                        <div class="care-info">
+                            <div class="care-item">
+                                <h3>💧 Watering</h3>
+                                <p id="watering-info"></p>
+                            </div>
+                            <div class="care-item">
+                                <h3>☀️ Light Requirements</h3>
+                                <p id="light-info"></p>
+                            </div>
+                            <div class="care-item">
+                                <h3>🌡️ Temperature</h3>
+                                <p id="temperature-info"></p>
+                            </div>
+                            <div class="care-item">
+                                <h3>💨 Humidity</h3>
+                                <p id="humidity-info"></p>
+                            </div>
+                            <div class="care-item">
+                                <h3>🌱 Fertilizing</h3>
+                                <p id="fertilizing-info"></p>
+                            </div>
+                            <div class="care-item">
+                                <h3>✂️ Pruning</h3>
+                                <p id="pruning-info"></p>
+                            </div>
+                        </div>
+                        <div class="plant-tips">
+                            <h3>💡 Pro Tips</h3>
+                            <ul id="plant-tips-list">
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plant Guide Grid -->
+            <div id="plant-guide" class="plant-guide">
+                <div class="guide-search">
+                    <input type="text" id="guide-search-input" placeholder="Search plant species..." class="search-input">
+                    <select id="guide-category-filter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="indoor">Indoor Plants</option>
+                        <option value="outdoor">Outdoor Plants</option>
+                        <option value="succulent">Succulents</option>
+                        <option value="flowering">Flowering Plants</option>
+                        <option value="tree">Trees</option>
+                    </select>
+                </div>
+
+                <div class="species-grid" id="species-grid">
+                    <!-- Species cards will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌿 GreenThumb</h3>
+                    <p>Your trusted partner in creating beautiful, green spaces.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="{{ url_for('species') }}">Plant Guide</a></li>
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li><a href="{{ url_for('buying') }}">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 info@greenthumb.com</p>
+                    <p>📞 (555) 123-4567</p>
+                    <p>📍 123 Garden Street, Plant City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GreenThumb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

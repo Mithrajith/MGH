@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - GreenThumb</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🌿 GreenThumb</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="nav-link">Home</a></li>
+                <li><a href="{{ url_for('species') }}" class="nav-link">Plant Guide</a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-link active">About</a></li>
+                <li><a href="{{ url_for('buying') }}" class="nav-link cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="about-main">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="about-hero">
+                <h1 class="page-title">About GreenThumb</h1>
+                <p class="page-subtitle">Passionate about plants, committed to quality, dedicated to your green journey</p>
+            </div>
+
+            <!-- Our Story -->
+            <section class="about-section">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>Founded in 2018, GreenThumb started as a small passion project in a garage. Our founder, Maria Rodriguez, was a botanical enthusiast who wanted to share her love for plants with the world. What began as selling a few plants to neighbors has grown into a trusted online plant store serving thousands of plant lovers.</p>
+                        <p>We believe that everyone deserves to experience the joy and benefits of having plants in their lives. Whether you're a seasoned plant parent or just starting your green journey, we're here to help you succeed.</p>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            <div class="plant-story">🌱➡️🌿➡️🌳</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Mission -->
+            <section class="mission-section glass-card">
+                <h2>Our Mission</h2>
+                <div class="mission-grid">
+                    <div class="mission-item">
+                        <div class="mission-icon">🌱</div>
+                        <h3>Quality First</h3>
+                        <p>We source only the healthiest, highest-quality plants from trusted growers who share our commitment to excellence.</p>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon">💚</div>
+                        <h3>Sustainability</h3>
+                        <p>We're committed to sustainable practices, from eco-friendly packaging to supporting local growers and reducing our carbon footprint.</p>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon">🎓</div>
+                        <h3>Education</h3>
+                        <p>We provide comprehensive care guides and ongoing support to help you become a successful plant parent.</p>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon">🤝</div>
+                        <h3>Community</h3>
+                        <p>We're building a community of plant lovers who support and learn from each other.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Team -->
+            <section class="team-section">
+                <h2>Meet Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-member glass-card">
+                        <div class="member-avatar">👩‍🌾</div>
+                        <h3>Maria Rodriguez</h3>
+                        <p class="member-role">Founder & CEO</p>
+                        <p>Botanist with 15+ years of experience. Passionate about making plants accessible to everyone.</p>
+                    </div>
+                    <div class="team-member glass-card">
+                        <div class="member-avatar">👨‍💼</div>
+                        <h3>James Chen</h3>
+                        <p class="member-role">Head of Operations</p>
+                        <p>Ensures every plant reaches you in perfect condition with our streamlined logistics.</p>
+                    </div>
+                    <div class="team-member glass-card">
+                        <div class="member-avatar">👩‍🔬</div>
+                        <h3>Dr. Sarah Kim</h3>
+                        <p class="member-role">Plant Care Specialist</p>
+                        <p>PhD in Plant Biology. Creates our comprehensive care guides and provides expert advice.</p>
+                    </div>
+                    <div class="team-member glass-card">
+                        <div class="member-avatar">👨‍🌾</div>
+                        <h3>Alex Thompson</h3>
+                        <p class="member-role">Greenhouse Manager</p>
+                        <p>Oversees our plant nursery operations and quality control processes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Values -->
+            <section class="values-section">
+                <h2>Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <h3>🌿 Authenticity</h3>
+                        <p>We're genuine plant lovers who practice what we preach. Every recommendation comes from real experience.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>🔍 Transparency</h3>
+                        <p>We're open about our sourcing, pricing, and practices. You deserve to know exactly what you're getting.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>💡 Innovation</h3>
+                        <p>We continuously improve our service, from packaging innovations to new plant varieties.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>❤️ Care</h3>
+                        <p>We care about our plants, our customers, and our planet. This guides everything we do.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-section glass-card">
+                <h2>Growing Together</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">50,000+</div>
+                        <div class="stat-label">Happy Plant Parents</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Plant Species</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Customer Satisfaction</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Plants Shipped Weekly</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact CTA -->
+            <section class="contact-cta">
+                <h2>Get in Touch</h2>
+                <p>Have questions? We'd love to hear from you!</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>info@greenthumb.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>(555) 123-4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>123 Garden Street, Plant City, PC 12345</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌿 GreenThumb</h3>
+                    <p>Your trusted partner in creating beautiful, green spaces.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="{{ url_for('species') }}">Plant Guide</a></li>
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li><a href="{{ url_for('buying') }}">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 info@greenthumb.com</p>
+                    <p>📞 (555) 123-4567</p>
+                    <p>📍 123 Garden Street, Plant City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GreenThumb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
